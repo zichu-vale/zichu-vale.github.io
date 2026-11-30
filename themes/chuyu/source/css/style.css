@@ -293,10 +293,10 @@ html[data-theme="dark"] .icon-moon { display: none; }
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 13%, transparent);
   box-shadow:
-    inset 0 0 140px color-mix(in srgb, var(--accent) 5%, transparent),
-    0 0 90px color-mix(in srgb, var(--accent) 4%, transparent);
+    inset 0 0 140px color-mix(in srgb, var(--accent) 4%, transparent),
+    0 0 90px color-mix(in srgb, var(--accent) 3%, transparent);
   z-index: -1;
   pointer-events: none;
 }
