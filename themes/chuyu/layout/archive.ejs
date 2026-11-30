@@ -1,5 +1,9 @@
 <%
-  var posts = site.posts.sort('-date').toArray();
+  var posts = (page.posts ? page.posts.toArray() : site.posts.toArray()).slice().sort(function (a, b) {
+    return a.date < b.date ? 1 : -1;
+  });
+  var heading = page.title || (page.category ? page.category : (page.tag ? '#' + page.tag : '归档'));
+  var kicker = page.category ? 'Category' : (page.tag ? 'Tag' : 'Archive');
   var years = [];
   var groups = {};
   posts.forEach(function (p) {
@@ -10,9 +14,9 @@
 %>
 
 <section class="page-hero">
-  <div class="page-hero__kicker">Archive</div>
-  <h1>归档</h1>
-  <p>一共 <%= posts.length %> 篇。按时间排好，像把抽屉里的信一封封摊开。</p>
+  <div class="page-hero__kicker"><%= kicker %></div>
+  <h1><%= heading %></h1>
+  <p><%= page.category || page.tag ? '这里' : '一共 ' + posts.length + ' 篇。' %>按时间排好，像把抽屉里的信一封封摊开。</p>
 </section>
 
 <section class="section section--tight">
@@ -28,4 +32,8 @@
       <% }); %>
     </div>
   <% }); %>
+
+  <% if (!posts.length) { %>
+    <div class="empty-state"><strong>这里还没有内容</strong>换个分类看看吧</div>
+  <% } %>
 </section>

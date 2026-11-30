@@ -1,11 +1,19 @@
+<%
+  var pageTitle = page.title;
+  if (!pageTitle) {
+    if (page.category) pageTitle = page.category;
+    else if (page.tag) pageTitle = '#' + page.tag;
+    else if (page.archive || page.layout === 'archive' || String(page.path || '').indexOf('archives') === 0) pageTitle = '归档';
+  }
+%>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title><% if (page.title) { %><%= page.title %> · <%= config.title %><% } else { %><%= config.title %> · <%= theme.subtitle %><% } %></title>
+<title><% if (pageTitle) { %><%= pageTitle %> · <%= config.title %><% } else { %><%= config.title %> · <%= theme.subtitle %><% } %></title>
 <meta name="description" content="<%= page.description || config.description %>">
 <meta name="author" content="<%= config.author %>">
 <% if (page.layout === 'studio') { %><meta name="robots" content="noindex, nofollow"><% } %>
 <meta property="og:type" content="<%= page.layout === 'post' ? 'article' : 'website' %>">
-<meta property="og:title" content="<%= page.title || config.title %>">
+<meta property="og:title" content="<%= pageTitle || config.title %>">
 <meta property="og:description" content="<%= page.description || config.description %>">
 <meta property="og:url" content="<%= config.url + '/' + (page.path || '') %>">
 <meta name="theme-color" content="#f7f2ea" media="(prefers-color-scheme: light)">
