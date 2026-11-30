@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>相册 · 初屿</title>
+<meta name="description" content="张子初的个人空间 —— 心情、照片、音乐，和一些没说完的话。">
+<meta name="author" content="张子初">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="相册">
+<meta property="og:description" content="张子初的个人空间 —— 心情、照片、音乐，和一些没说完的话。">
+<meta property="og:url" content="https://zichu-vale.github.io/gallery/index.html">
+<meta name="theme-color" content="#f7f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14131a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" href="/atom.xml" title="初屿" type="application/atom+xml">
+
+
+<link rel="stylesheet" href="/css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('chuyu.theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+  } catch (e) {}
+})();
+</script>
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="layout-gallery">
+  <div class="page-grain" aria-hidden="true"></div>
+  
+<header class="site-nav" id="siteNav">
+  <div class="site-nav__inner">
+    <a class="brand" href="/" aria-label="初屿 首页">
+      <span class="brand__mark">初</span>
+      <span class="brand__text">
+        <strong>初屿</strong>
+        <em>把心情放养在一座小岛上</em>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      
+        
+        <a class="nav-links__item" href="/">首页</a>
+      
+        
+        <a class="nav-links__item" href="/mood/">心情</a>
+      
+        
+        <a class="nav-links__item is-active" href="/gallery/">相册</a>
+      
+        
+        <a class="nav-links__item" href="/music/">音乐</a>
+      
+        
+        <a class="nav-links__item" href="/guestbook/">留言</a>
+      
+        
+        <a class="nav-links__item" href="/about/">关于</a>
+      
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换明暗主题" title="切换明暗">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4z"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="展开菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <main id="main">
+    
+
+<section class="page-hero">
+  <div class="page-hero__kicker">Album</div>
+  <h1>相册</h1>
+  <p>照片都存在七牛云上，这里只是把它们排好。点开可以放大看，慢慢翻。</p>
+</section>
+
+<section class="section section--tight">
+  
+    <div class="gallery-filters reveal">
+      <button class="chip is-active" type="button" data-tag="all">全部</button>
+      
+        <button class="chip" type="button" data-tag="日常">日常</button>
+      
+        <button class="chip" type="button" data-tag="夜里">夜里</button>
+      
+        <button class="chip" type="button" data-tag="旅行">旅行</button>
+      
+        <button class="chip" type="button" data-tag="随笔">随笔</button>
+      
+    </div>
+  
+
+  <div class="masonry" id="galleryGrid">
+    
+      
+        <figure class="g-item reveal" data-tag="日常" data-index="0">
+          <img src="/images/gallery/rainy-window.jpg" alt="下雨的窗，和一杯凉掉的茶" loading="lazy">
+          
+          <figcaption class="g-item__cap">
+            <div class="g-item__title">下雨的窗，和一杯凉掉的茶</div>
+            <div class="g-item__date">2026-11-12 · 杭州</div>
+          </figcaption>
+        </figure>
+      
+    
+      
+        <figure class="g-item reveal" data-tag="夜里" data-index="1">
+          <img src="/images/gallery/night-city.jpg" alt="雨后的街道会发光" loading="lazy">
+          
+          <figcaption class="g-item__cap">
+            <div class="g-item__title">雨后的街道会发光</div>
+            <div class="g-item__date">2026-11-08 · 杭州</div>
+          </figcaption>
+        </figure>
+      
+    
+      
+        <figure class="g-item reveal" data-tag="日常" data-index="2">
+          <img src="/images/gallery/desk-notes.jpg" alt="下午四点的桌面" loading="lazy">
+          
+          <figcaption class="g-item__cap">
+            <div class="g-item__title">下午四点的桌面</div>
+            <div class="g-item__date">2026-10-21 · 杭州</div>
+          </figcaption>
+        </figure>
+      
+    
+      
+        <figure class="g-item reveal" data-tag="旅行" data-index="3">
+          <img src="/images/gallery/sea-dusk.jpg" alt="傍晚的海，风很轻" loading="lazy">
+          
+          <figcaption class="g-item__cap">
+            <div class="g-item__title">傍晚的海，风很轻</div>
+            <div class="g-item__date">2026-10-03 · 舟山</div>
+          </figcaption>
+        </figure>
+      
+    
+      
+        <figure class="g-quote reveal" data-tag="随笔">
+          <p>把日子过成照片，是为了以后能认得出自己。</p>
+          <em>— 张子初</em>
+        </figure>
+      
+    
+      
+        <figure class="g-quote reveal" data-tag="随笔">
+          <p>有些照片拍的时候没觉得特别，后来才发现那天的光很好。</p>
+          <em>— 写在相册边上</em>
+        </figure>
+      
+    
+  </div>
+
+  
+
+  <div style="text-align:center;margin-top:42px" class="reveal">
+    <a class="btn" href="/studio/">
+      <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      上传照片到七牛云
+    </a>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片预览">
+  <button class="lightbox__close" type="button" aria-label="关闭">×</button>
+  <button class="lightbox__btn lightbox__btn--prev" type="button" aria-label="上一张">‹</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox__cap" id="lightboxCap"></div>
+  <button class="lightbox__btn lightbox__btn--next" type="button" aria-label="下一张">›</button>
+</div>
+
+  </main>
+  <footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <span class="site-footer__mark">初</span>
+      <div>
+        <strong>初屿</strong>
+        <p>把心情放养在一座小岛上</p>
+      </div>
+    </div>
+
+    <nav class="site-footer__links" aria-label="页脚导航">
+      <a href="/mood/">心情空间</a>
+      <a href="/gallery/">相册</a>
+      <a href="/music/">音乐</a>
+      <a href="/guestbook/">留言板</a>
+      <a href="/archives/">归档</a>
+      <a href="/studio/">工作室</a>
+    </nav>
+  </div>
+
+  <div class="site-footer__bottom">
+    <span>© 2026 张子初 · 在这里，慢慢生活</span>
+    <span class="site-footer__powered">Powered by Hexo</span>
+  </div>
+</footer>
+
+  <script>
+  window.CHUYU = {
+    root: '/',
+    page: 'gallery',
+    qiniu: {"accessKey":"","secretKey":"","bucket":"","domain":"","zone":"z0","prefix":"chuyu/"}
+  };
+</script>
+<script src="/js/app.js" defer></script>
+<script src="/js/gallery.js" defer></script>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>工作室 · 初屿</title>
+<meta name="description" content="张子初的个人空间 —— 心情、照片、音乐，和一些没说完的话。">
+<meta name="author" content="张子初">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="工作室">
+<meta property="og:description" content="张子初的个人空间 —— 心情、照片、音乐，和一些没说完的话。">
+<meta property="og:url" content="https://zichu-vale.github.io/studio/index.html">
+<meta name="theme-color" content="#f7f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14131a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" href="/atom.xml" title="初屿" type="application/atom+xml">
+
+
+<link rel="stylesheet" href="/css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('chuyu.theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+  } catch (e) {}
+})();
+</script>
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="layout-studio">
+  <div class="page-grain" aria-hidden="true"></div>
+  
+<header class="site-nav" id="siteNav">
+  <div class="site-nav__inner">
+    <a class="brand" href="/" aria-label="初屿 首页">
+      <span class="brand__mark">初</span>
+      <span class="brand__text">
+        <strong>初屿</strong>
+        <em>把心情放养在一座小岛上</em>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      
+        
+        <a class="nav-links__item" href="/">首页</a>
+      
+        
+        <a class="nav-links__item" href="/mood/">心情</a>
+      
+        
+        <a class="nav-links__item" href="/gallery/">相册</a>
+      
+        
+        <a class="nav-links__item" href="/music/">音乐</a>
+      
+        
+        <a class="nav-links__item" href="/guestbook/">留言</a>
+      
+        
+        <a class="nav-links__item" href="/about/">关于</a>
+      
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换明暗主题" title="切换明暗">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4z"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="展开菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <main id="main">
+    <section class="page-hero">
+  <div class="page-hero__kicker">Studio</div>
+  <h1>工作室</h1>
+  <p>配置七牛云、上传照片与音乐。文件从你的浏览器直接进入七牛云空间，不经过任何中转服务器。</p>
+</section>
+
+<section class="section section--tight">
+  <div class="studio">
+
+    <div class="gb-note">
+      <div>
+        <strong>先说清楚一件事</strong><br>
+        AccessKey / SecretKey 只保存在当前浏览器（localStorage）里，页面上没有任何后端接收它们。
+        但毕竟这是台公网上的静态页面，<b>请不要在公共电脑上填写</b>；令牌建议使用只有本空间权限的子账号密钥。
+      </div>
+    </div>
+
+    <!-- 1. 七牛云配置 -->
+    <div class="panel reveal">
+      <div class="panel__head"><span class="panel__num">1</span><h2>七牛云配置</h2></div>
+      <p class="panel__desc">
+        在 <a href="https://portal.qiniu.com/user/key" target="_blank" rel="noopener">七牛云密钥管理</a> 拿到 AK/SK，
+        再填上对象存储的空间名和访问域名（例如 <code>https://cdn.yourdomain.com</code> 或空间自带的测试域名）。
+      </p>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field__label" for="qk_ak">AccessKey</label>
+          <input class="field__input" id="qk_ak" type="text" autocomplete="off" placeholder="从七牛云复制">
+        </div>
+        <div class="field">
+          <label class="field__label" for="qk_sk">SecretKey</label>
+          <input class="field__input" id="qk_sk" type="password" autocomplete="off" placeholder="只存本地">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field__label" for="qk_bucket">空间名 Bucket</label>
+          <input class="field__input" id="qk_bucket" type="text" autocomplete="off" placeholder="例如 chuyu">
+        </div>
+        <div class="field">
+          <label class="field__label" for="qk_domain">访问域名</label>
+          <input class="field__input" id="qk_domain" type="text" autocomplete="off" placeholder="https://cdn.example.com">
+          <div class="field__hint">必须是已绑定到该空间的域名，否则上传成功但链接打不开。</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field__label" for="qk_zone">存储区域</label>
+          <select id="qk_zone">
+            <option value="z0">z0 · 华东</option>
+            <option value="z1">z1 · 华北</option>
+            <option value="z2">z2 · 华南</option>
+            <option value="na0">na0 · 北美</option>
+            <option value="as0">as0 · 东南亚</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="qk_prefix">上传目录前缀</label>
+          <input class="field__input" id="qk_prefix" type="text" autocomplete="off" placeholder="chuyu/">
+          <div class="field__hint">照片会存到 前缀 + 年/月/ 下面，方便整理。</div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn--primary btn--sm" id="saveCfg" type="button">保存配置</button>
+        <button class="btn btn--sm" id="testCfg" type="button">测试连接</button>
+        <button class="btn btn--sm" id="clearCfg" type="button">清空</button>
+      </div>
+      <div class="status-line" id="cfgStatus"><span class="dot"></span><span>尚未配置</span></div>
+    </div>
+
+    <!-- 2. 上传照片 -->
+    <div class="panel reveal">
+      <div class="panel__head"><span class="panel__num">2</span><h2>上传照片</h2></div>
+      <p class="panel__desc">支持多选和拖拽。上传完成后会自动写入相册清单，刷新「相册」页即可看到。</p>
+      <label class="dropzone" id="photoDrop">
+        <input type="file" id="photoInput" accept="image/*" multiple>
+        <strong>点这里选择照片，或把照片拖进来</strong>
+        <span>JPG / PNG / WebP / HEIC · 单张建议 10MB 以内</span>
+      </label>
+      <div class="upload-list" id="photoUploads"></div>
+    </div>
+
+    <!-- 3. 上传音乐 -->
+    <div class="panel reveal">
+      <div class="panel__head"><span class="panel__num">3</span><h2>上传音乐</h2></div>
+      <p class="panel__desc">MP3 / M4A / FLAC，上传后自动加入音乐页的播放列表。文件名会作为歌曲名。</p>
+      <label class="dropzone" id="audioDrop">
+        <input type="file" id="audioInput" accept="audio/*" multiple>
+        <strong>点这里选择音频，或把文件拖进来</strong>
+        <span>建议先转成 MP3，体积小、加载快</span>
+      </label>
+      <div class="upload-list" id="audioUploads"></div>
+    </div>
+
+    <!-- 4. 内容清单 -->
+    <div class="panel reveal">
+      <div class="panel__head"><span class="panel__num">4</span><h2>内容清单</h2></div>
+      <p class="panel__desc">
+        本机上传的内容只存在这台浏览器里。想让所有访客都能看到，把它导出成 JSON，
+        粘贴进 <code>source/_data/gallery.json</code>、<code>source/_data/music.json</code>，重新生成即可。<br>
+        七牛的管理接口不允许浏览器跨域，所以「同步」可能读不到列表 —— 那就用下面的「手动添加」贴链接。
+      </p>
+
+      <div class="form-actions" style="margin-bottom:6px">
+        <button class="btn btn--sm" id="syncQiniu" type="button">从七牛云同步已有文件</button>
+        <button class="btn btn--sm" id="exportJson" type="button">导出清单 JSON</button>
+      </div>
+      <div class="status-line" id="syncStatus"><span class="dot"></span><span>等待操作</span></div>
+
+      <h3 style="font-size:13px;letter-spacing:.16em;margin:26px 0 4px;color:var(--ink-3);font-family:var(--font-sans)">本机相册</h3>
+      <div class="asset-grid" id="assetGrid"></div>
+
+      <h3 style="font-size:13px;letter-spacing:.16em;margin:26px 0 4px;color:var(--ink-3);font-family:var(--font-sans)">本机歌单</h3>
+      <div class="track-list" id="localTracks"></div>
+
+      <h3 style="font-size:13px;letter-spacing:.16em;margin:26px 0 4px;color:var(--ink-3);font-family:var(--font-sans)">手动添加</h3>
+      <div class="grid-2">
+        <div class="field">
+          <input class="field__input" id="manualUrl" type="text" placeholder="文件链接 https://cdn.example.com/xxx.jpg">
+        </div>
+        <div class="field">
+          <input class="field__input" id="manualTitle" type="text" placeholder="标题（可留空）">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn--sm" id="manualAdd" type="button">添加为照片</button>
+      </div>
+
+      <textarea class="code-out" id="jsonOut" readonly placeholder="点击「导出清单 JSON」，这里会出现可以粘贴到 _data 目录的内容"></textarea>
+      <div class="form-actions">
+        <button class="btn btn--sm" id="copyJson" type="button">复制 JSON</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+  </main>
+  <footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <span class="site-footer__mark">初</span>
+      <div>
+        <strong>初屿</strong>
+        <p>把心情放养在一座小岛上</p>
+      </div>
+    </div>
+
+    <nav class="site-footer__links" aria-label="页脚导航">
+      <a href="/mood/">心情空间</a>
+      <a href="/gallery/">相册</a>
+      <a href="/music/">音乐</a>
+      <a href="/guestbook/">留言板</a>
+      <a href="/archives/">归档</a>
+      <a href="/studio/">工作室</a>
+    </nav>
+  </div>
+
+  <div class="site-footer__bottom">
+    <span>© 2026 张子初 · 在这里，慢慢生活</span>
+    <span class="site-footer__powered">Powered by Hexo</span>
+  </div>
+</footer>
+
+  <script>
+  window.CHUYU = {
+    root: '/',
+    page: 'studio',
+    qiniu: {"accessKey":"","secretKey":"","bucket":"","domain":"","zone":"z0","prefix":"chuyu/"}
+  };
+</script>
+<script src="/js/app.js" defer></script>
+
+
+
+<script src="/js/studio.js" defer></script>
+
+</body>
+</html>

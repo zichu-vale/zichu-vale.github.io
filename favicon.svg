@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="15" fill="#f7f2ea"/>
+  <rect x="6.5" y="6.5" width="51" height="51" rx="12" fill="none" stroke="#b06a72" stroke-width="1.6" opacity="0.85"/>
+  <text x="32" y="45" font-family="Songti SC, STSong, SimSun, serif" font-size="31" font-weight="600" fill="#8d3f4b" text-anchor="middle">初</text>
+</svg>

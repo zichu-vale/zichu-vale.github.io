@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <author>
+    <name>张子初</name>
+  </author>
+  <generator uri="https://hexo.io/">Hexo</generator>
+  <id>https://zichu-vale.github.io/</id>
+  <link href="https://zichu-vale.github.io/" rel="alternate"/>
+  <link href="https://zichu-vale.github.io/atom.xml" rel="self"/>
+  <rights>All rights reserved 2026, 张子初</rights>
+  <subtitle>把心情放养在一座小岛上</subtitle>
+  <title>初屿</title>
+  <updated>2026-11-30T07:52:33.680Z</updated>
+  <entry>
+    <author>
+      <name>张子初</name>
+    </author>
+    <category term="随笔" scheme="https://zichu-vale.github.io/categories/%E9%9A%8F%E7%AC%94/"/>
+    <category term="开始" scheme="https://zichu-vale.github.io/tags/%E5%BC%80%E5%A7%8B/"/>
+    <category term="岛屿" scheme="https://zichu-vale.github.io/tags/%E5%B2%9B%E5%B1%BF/"/>
+    <content>
+      <![CDATA[<p>好像每个人都需要一个地方，不用很大，也不用有人来。</p><p>以前是日记本，后来是手机备忘录里那条永远不发的草稿，现在是这个网站。<br>它长得像一座岛：有风，有海，有一些白天想不起来、夜里忽然回来的事。</p><span id="more"></span><p>我给这个站起名叫「初屿」。初是我的名字，屿是一座岛。</p><p>建它的时候没想太多功能，只想要三件东西：</p><ol><li>一个可以随时丢一句心情进去的地方，不用排版，不用配图，写一行也算；</li><li>一个相册，把那些「看起来没什么事」的照片存起来 —— 雨天的窗、路边的猫、下午四点的光；</li><li>一个能放歌的角落，夜里写东西的时候有声音陪着。</li></ol><blockquote><p>岛屿不必很大，够放下一个夜晚就好。</p></blockquote><p>所以这里的结构很简单：心情、相册、音乐、留言。没有评论区吵架，没有推荐算法，没有「猜你喜欢」。</p><p>照片和音乐存在七牛云上，博客本身挂在 GitHub Pages，一辈子免费的那种。<br>我在后台偷偷加了一个「工作室」页面，能直接往云里拖照片、拖歌 —— 这大概是我为这个站写的最实用的一段代码。</p><p>如果你路过，欢迎在留言板上写一句话。</p><p>不用写得好，也不用有意义。<br>就像在别人的门缝里塞一张纸条，然后走开。</p>]]>
+    </content>
+    <id>https://zichu-vale.github.io/2026/11/open-a-place/</id>
+    <link href="https://zichu-vale.github.io/2026/11/open-a-place/"/>
+    <published>2026-11-29T13:48:00.000Z</published>
+    <summary>
+      <![CDATA[<p>好像每个人都需要一个地方，不用很大，也不用有人来。</p>
+<p>以前是日记本，后来是手机备忘录里那条永远不发的草稿，现在是这个网站。<br>它长得像一座岛：有风，有海，有一些白天想不起来、夜里忽然回来的事。</p>]]>
+    </summary>
+    <title>开一个只有自己能回去的地方</title>
+    <updated>2026-11-30T07:52:33.680Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>张子初</name>
+    </author>
+    <category term="心情" scheme="https://zichu-vale.github.io/categories/%E5%BF%83%E6%83%85/"/>
+    <category term="雨天" scheme="https://zichu-vale.github.io/tags/%E9%9B%A8%E5%A4%A9/"/>
+    <category term="独处" scheme="https://zichu-vale.github.io/tags/%E7%8B%AC%E5%A4%84/"/>
+    <content>
+      <![CDATA[<p>下雨天最适合做的事，是什么都不做。</p><span id="more"></span><p>我把窗帘拉开一条缝，看楼下的人打着伞走过去。<br>伞的颜色比平时鲜艳，好像雨天是它们唯一被允许张扬的时刻。</p><p>煮了一壶茶，忘了喝，凉透了才发现。<br>凉的茶有凉的喝法，就像有些话说晚了，也还是有说的必要。</p><p>下午的时候忽然很想给谁发条消息，翻了半天通讯录，最后什么也没发出去。<br>不是没有人可以发，是那一刻想说的东西太轻了，轻到一开口就会散掉。</p><p>于是我就把它写在这里。</p><p>雨到晚上才停。楼下的水洼里有一小块天空，被路灯照得发亮。<br>我想，明天应该会晴。</p>]]>
+    </content>
+    <id>https://zichu-vale.github.io/2026/11/rainy-day/</id>
+    <link href="https://zichu-vale.github.io/2026/11/rainy-day/"/>
+    <published>2026-11-20T14:10:00.000Z</published>
+    <summary>
+      <![CDATA[<p>下雨天最适合做的事，是什么都不做。</p>]]>
+    </summary>
+    <title>下雨天不出门</title>
+    <updated>2026-11-30T07:52:33.680Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>张子初</name>
+    </author>
+    <category term="心情" scheme="https://zichu-vale.github.io/categories/%E5%BF%83%E6%83%85/"/>
+    <category term="夜里" scheme="https://zichu-vale.github.io/tags/%E5%A4%9C%E9%87%8C/"/>
+    <category term="城市" scheme="https://zichu-vale.github.io/tags/%E5%9F%8E%E5%B8%82/"/>
+    <content>
+      <![CDATA[<p>雨刚停，路上的柏油还是湿的。</p><span id="more"></span><p>我沿着每天回家都要走的那条路慢慢走，忽然发现它变得不认识了 ——<br>灯光全掉在地上，红的、黄的、模糊的一团一团，像有人把整座城市的开关调成了”柔光”。</p><p>平时走这条路只要七分钟，那天走了二十分钟。<br>不是慢，是舍不得走完。</p><p>有一瞬间我想，人为什么会喜欢夜景？<br>大概因为夜里看不清细节，看不清细节就不会挑剔，<br>不会想起白天那些必须处理的事，也不会看见自己脸上的表情。</p><p><img src="/images/gallery/night-city.jpg" alt="雨后的街道"></p><p>走到楼下的时候雨又下起来了。<br>我在楼道口站了一会儿，看雨落在路灯下，一条一条亮着。</p><p>然后上楼，开门，开灯。<br>屋子很小，但那盏灯也很亮。</p>]]>
+    </content>
+    <id>https://zichu-vale.github.io/2026/11/night-city/</id>
+    <link href="https://zichu-vale.github.io/2026/11/night-city/"/>
+    <published>2026-11-08T15:52:00.000Z</published>
+    <summary>
+      <![CDATA[<p>雨刚停，路上的柏油还是湿的。</p>]]>
+    </summary>
+    <title>夜里的城市会发光</title>
+    <updated>2026-11-30T07:52:33.680Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>张子初</name>
+    </author>
+    <category term="记录" scheme="https://zichu-vale.github.io/categories/%E8%AE%B0%E5%BD%95/"/>
+    <category term="建站" scheme="https://zichu-vale.github.io/tags/%E5%BB%BA%E7%AB%99/"/>
+    <category term="七牛云" scheme="https://zichu-vale.github.io/tags/%E4%B8%83%E7%89%9B%E4%BA%91/"/>
+    <content>
+      <![CDATA[<p>我手机里有一万两千张照片，真正回头看过的可能不到一百张。</p><span id="more"></span><p>不是不想看，是太麻烦：相册翻半天，微信存一遍，网盘传一遍，最后哪个版本都不对。<br>所以这次建站，我干脆把照片放进对象存储 —— 七牛云，一个专门放文件的地方。</p><p>好处很直接：</p><ul><li>博客仓库只放代码，不放图片，克隆和部署都很快；</li><li>照片放在云上，CDN 加速，打开相册不用等；</li><li>想换主题、换博客框架，照片一张都不用搬。</li></ul><p>在「工作室」页面里，我写了一个<strong>直传</strong>的上传器：<br>选中照片，浏览器自己算出上传凭证，直接 POST 到七牛云，中途不经过任何服务器。</p><figure class="highlight js"><table><tr><td class="code"><pre><span class="line"><span class="comment">// 简化后的核心：浏览器端生成上传凭证</span></span><br><span class="line"><span class="keyword">const</span> policy = &#123; <span class="attr">scope</span>: bucket, <span class="attr">deadline</span>: now + <span class="number">3600</span> &#125;;</span><br><span class="line"><span class="keyword">const</span> encoded = <span class="title function_">base64url</span>(<span class="title class_">JSON</span>.<span class="title function_">stringify</span>(policy));</span><br><span class="line"><span class="keyword">const</span> sign = <span class="title function_">hmacSha1</span>(secretKey, encoded);</span><br><span class="line"><span class="keyword">const</span> token = <span class="string">`<span class="subst">$&#123;accessKey&#125;</span>:<span class="subst">$&#123;sign&#125;</span>:<span class="subst">$&#123;encoded&#125;</span>`</span>;</span><br></pre></td></tr></table></figure><p>密钥只存在我自己这台电脑的浏览器里，关掉就没了。<br>所以这个页面别人打开是空的 —— 挺好。</p><blockquote><p>东西存在哪里不重要，重要的是十年后还找得到。</p></blockquote><p>照片是记忆的备份。<br>而备份这件事，越早做越好。</p>]]>
+    </content>
+    <id>https://zichu-vale.github.io/2026/10/photos-in-cloud/</id>
+    <link href="https://zichu-vale.github.io/2026/10/photos-in-cloud/"/>
+    <published>2026-10-15T12:30:00.000Z</published>
+    <summary>
+      <![CDATA[<p>我手机里有一万两千张照片，真正回头看过的可能不到一百张。</p>]]>
+    </summary>
+    <title>把照片存进云里这件事</title>
+    <updated>2026-11-30T07:52:33.679Z</updated>
+  </entry>
+</feed>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>音乐 · 初屿</title>
+<meta name="description" content="张子初的个人空间 —— 心情、照片、音乐，和一些没说完的话。">
+<meta name="author" content="张子初">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="音乐">
+<meta property="og:description" content="张子初的个人空间 —— 心情、照片、音乐，和一些没说完的话。">
+<meta property="og:url" content="https://zichu-vale.github.io/music/index.html">
+<meta name="theme-color" content="#f7f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14131a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" href="/atom.xml" title="初屿" type="application/atom+xml">
+
+
+<link rel="stylesheet" href="/css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('chuyu.theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+  } catch (e) {}
+})();
+</script>
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="layout-music">
+  <div class="page-grain" aria-hidden="true"></div>
+  
+<header class="site-nav" id="siteNav">
+  <div class="site-nav__inner">
+    <a class="brand" href="/" aria-label="初屿 首页">
+      <span class="brand__mark">初</span>
+      <span class="brand__text">
+        <strong>初屿</strong>
+        <em>把心情放养在一座小岛上</em>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      
+        
+        <a class="nav-links__item" href="/">首页</a>
+      
+        
+        <a class="nav-links__item" href="/mood/">心情</a>
+      
+        
+        <a class="nav-links__item" href="/gallery/">相册</a>
+      
+        
+        <a class="nav-links__item is-active" href="/music/">音乐</a>
+      
+        
+        <a class="nav-links__item" href="/guestbook/">留言</a>
+      
+        
+        <a class="nav-links__item" href="/about/">关于</a>
+      
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换明暗主题" title="切换明暗">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4z"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="展开菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <main id="main">
+    
+
+<section class="page-hero">
+  <div class="page-hero__kicker">Music</div>
+  <h1>音乐</h1>
+  <p>一些在夜里反复播放的歌。音频文件同样放在七牛云，想加新歌就去「工作室」上传。</p>
+</section>
+
+<section class="section section--tight">
+  <div class="music-wrap">
+    
+      <div class="track-list reveal" id="playlist">
+        
+          <div class="track" role="button" tabindex="0"
+               data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+               data-title="示例曲目 · 一"
+               data-artist="SoundHelix"
+               data-cover="">
+            <span class="track__index">
+              <em>01</em>
+              <span class="eq"><i></i><i></i><i></i></span>
+            </span>
+            <span>
+              <div class="track__title">示例曲目 · 一 <small class="track__flag">示例</small></div>
+              <div class="track__artist">SoundHelix</div>
+            </span>
+            <span class="track__dur">--:--</span>
+          </div>
+        
+          <div class="track" role="button" tabindex="0"
+               data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3"
+               data-title="示例曲目 · 二"
+               data-artist="SoundHelix"
+               data-cover="">
+            <span class="track__index">
+              <em>02</em>
+              <span class="eq"><i></i><i></i><i></i></span>
+            </span>
+            <span>
+              <div class="track__title">示例曲目 · 二 <small class="track__flag">示例</small></div>
+              <div class="track__artist">SoundHelix</div>
+            </span>
+            <span class="track__dur">--:--</span>
+          </div>
+        
+      </div>
+    
+
+    <div style="text-align:center;margin-top:42px" class="reveal">
+      <a class="btn" href="/studio/">
+        <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        上传音乐到七牛云
+      </a>
+    </div>
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
+
+  <div class="player" id="player">
+    <div class="player__cover" id="playerCover">♪</div>
+    <div class="player__info">
+      <div class="player__title" id="playerTitle">未选择曲目</div>
+      <div class="player__artist" id="playerArtist">—</div>
+      <div class="player__bar" id="playerBar"><i id="playerProgress"></i></div>
+    </div>
+    <div class="player__controls">
+      <button type="button" id="prevBtn" aria-label="上一首">
+        <svg viewBox="0 0 24 24"><path d="M7 6v12h2V6H7zm3 6l8 6V6l-8 6z"/></svg>
+      </button>
+      <button type="button" class="player__play" id="playBtn" aria-label="播放">
+        <svg viewBox="0 0 24 24" id="playIcon"><path d="M8 5v14l11-7L8 5z"/></svg>
+      </button>
+      <button type="button" id="nextBtn" aria-label="下一首">
+        <svg viewBox="0 0 24 24"><path d="M15 6v12h2V6h-2zM6 6v12l8-6-8-6z"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+  </main>
+  <footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <span class="site-footer__mark">初</span>
+      <div>
+        <strong>初屿</strong>
+        <p>把心情放养在一座小岛上</p>
+      </div>
+    </div>
+
+    <nav class="site-footer__links" aria-label="页脚导航">
+      <a href="/mood/">心情空间</a>
+      <a href="/gallery/">相册</a>
+      <a href="/music/">音乐</a>
+      <a href="/guestbook/">留言板</a>
+      <a href="/archives/">归档</a>
+      <a href="/studio/">工作室</a>
+    </nav>
+  </div>
+
+  <div class="site-footer__bottom">
+    <span>© 2026 张子初 · 在这里，慢慢生活</span>
+    <span class="site-footer__powered">Powered by Hexo</span>
+  </div>
+</footer>
+
+  <script>
+  window.CHUYU = {
+    root: '/',
+    page: 'music',
+    qiniu: {"accessKey":"","secretKey":"","bucket":"","domain":"","zone":"z0","prefix":"chuyu/"}
+  };
+</script>
+<script src="/js/app.js" defer></script>
+
+<script src="/js/music.js" defer></script>
+
+
+
+</body>
+</html>
