@@ -1,36 +1,55 @@
 (function () {
   'use strict';
-  var cfg = window.GISCUS_CONFIG || {};
-  var mount = document.getElementById('giscusMount');
-  if (!mount || !cfg.enable) return;
 
-  function themeName() {
-    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  var cfg = window.TWIKOO_CONFIG || {};
+  var mount = document.getElementById('tcomment');
+  if (!mount || !cfg.enable || !cfg.envId) return;
+
+  var VERSION = cfg.version || '2.0.18';
+  var CDN = 'https://cdn.jsdelivr.net/npm/twikoo@' + VERSION + '/dist/twikoo.min.js';
+
+  function clearSkeleton() {
+    var sk = mount.querySelector('.tk-skeleton');
+    if (sk) sk.parentNode.removeChild(sk);
+  }
+
+  function fail(msg) {
+    clearSkeleton();
+    var box = document.createElement('div');
+    box.className = 'tk-fail';
+    box.innerHTML =
+      '<strong>留言墙暂时连不上</strong>' +
+      '<p>' + msg + '</p>' +
+      '<p class="tk-fail__hint">可以稍后刷新重试，或者直接写信给我。</p>';
+    mount.appendChild(box);
+  }
+
+  function boot() {
+    if (!window.twikoo || typeof window.twikoo.init !== 'function') {
+      fail('脚本没有加载成功，可能是网络被挡住了。');
+      return;
+    }
+    try {
+      window.twikoo.init({
+        envId: cfg.envId,
+        el: '#tcomment',
+        path: window.location.pathname || '/guestbook/',
+        lang: cfg.lang || 'zh-CN',
+        onCommentLoaded: function () {
+          document.documentElement.classList.add('tk-ready');
+        }
+      });
+    } catch (e) {
+      fail('初始化失败：' + (e && e.message ? e.message : '未知错误'));
+    }
   }
 
   var s = document.createElement('script');
-  s.src = 'https://giscus.app/client.js';
+  s.src = CDN;
   s.async = true;
-  s.crossOrigin = 'anonymous';
-  s.setAttribute('data-repo', cfg.repo);
-  s.setAttribute('data-repo-id', cfg.repoId);
-  s.setAttribute('data-category', cfg.category);
-  s.setAttribute('data-category-id', cfg.categoryId);
-  s.setAttribute('data-mapping', cfg.mapping || 'pathname');
-  s.setAttribute('data-strict', '0');
-  s.setAttribute('data-reactions-enabled', cfg.reactionsEnabled || '1');
-  s.setAttribute('data-emit-metadata', '0');
-  s.setAttribute('data-input-position', cfg.inputPosition || 'top');
-  s.setAttribute('data-theme', themeName());
-  s.setAttribute('data-lang', cfg.lang || 'zh-CN');
-  s.setAttribute('data-loading', 'lazy');
-  mount.appendChild(s);
-
-  /* 主题切换时同步 giscus 配色 */
-  var observer = new MutationObserver(function () {
-    var frame = document.querySelector('iframe.giscus-frame');
-    if (!frame) return;
-    frame.contentWindow.postMessage({ giscus: { setConfig: { theme: themeName() } } }, 'https://giscus.app');
-  });
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  s.onload = boot;
+  s.onerror = function () {
+    fail('脚本没有加载成功，可能是网络被挡住了。');
+  };
+  document.head.appendChild(s);
 })();

@@ -23,6 +23,9 @@
 <% if (page.layout === 'post') { %>
 <meta property="article:published_time" content="<%= date_xml(page.date) %>">
 <% } %>
+<% if (page.layout === 'guestbook' && theme.twikoo && theme.twikoo.enable) { %>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/twikoo@<%= theme.twikoo.version || '2.0.18' %>/dist/twikoo.css">
+<% } %>
 <link rel="stylesheet" href="<%- url_for('/css/style.css') %>">
 <script>
 (function () {

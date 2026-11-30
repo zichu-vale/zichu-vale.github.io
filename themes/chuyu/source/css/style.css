@@ -1206,13 +1206,405 @@ html[data-theme="dark"] .btn--primary:hover { background: var(--accent-deep); bo
 .gb-note strong { color: var(--ink-2); font-weight: 600; }
 .gb-note a { color: var(--accent-deep); border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
 
-.giscus-wrap {
+.tk-wrap {
   border-radius: var(--radius);
   border: 1px solid var(--line-soft);
-  background: color-mix(in srgb, var(--card) 60%, transparent);
-  padding: 10px;
+  background: color-mix(in srgb, var(--card) 62%, transparent);
+  padding: 26px 24px 18px;
   min-height: 220px;
+  box-shadow: var(--shadow-sm);
 }
+@supports not (background: color-mix(in srgb, red 50%, blue)) {
+  .tk-wrap { background: var(--card); }
+}
+
+/* 骨架屏 */
+.tk-skeleton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 160px;
+  font-size: 12px;
+  letter-spacing: .1em;
+  color: var(--ink-3);
+}
+.tk-skeleton__dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: tkPulse 1.3s ease-in-out infinite;
+}
+@keyframes tkPulse {
+  0%, 100% { opacity: .25; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* 加载失败兜底 */
+.tk-fail {
+  padding: 34px 24px;
+  text-align: center;
+  border-radius: var(--radius);
+  border: 1px dashed var(--line);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+.tk-fail strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  letter-spacing: .08em;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.tk-fail p { margin: 0; font-size: 12.5px; line-height: 1.9; color: var(--ink-3); }
+.tk-fail__hint { margin-top: 6px; font-size: 11.5px; opacity: .8; }
+
+/* ---------- Twikoo 主题适配 ---------- */
+.tk-mount .twikoo {
+  font-family: var(--font-sans);
+  color: var(--ink-2);
+}
+
+/* 输入区 */
+.tk-mount .tk-input__inner {
+  background: color-mix(in srgb, var(--card) 92%, var(--ink) 2%);
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  letter-spacing: .03em;
+  box-shadow: none;
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.tk-mount .tk-input__inner::placeholder { color: var(--ink-3); opacity: .7; }
+.tk-mount .tk-input__inner:hover { border-color: var(--line); }
+.tk-mount .tk-input__inner:focus,
+.tk-mount .tk-input__inner:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 52%, var(--line));
+  background: var(--card);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 9%, transparent);
+  outline: none;
+}
+.tk-mount .tk-textarea__inner { line-height: 1.95; padding: 12px 14px; }
+
+/* 昵称前缀标签 */
+.tk-mount .tk-input-group__prepend {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border: 1px solid var(--line-soft);
+  border-right: 0;
+  border-radius: 10px 0 0 10px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  padding: 0 12px;
+}
+.tk-mount .tk-input--group .tk-input__inner { border-radius: 0 10px 10px 0; }
+
+.tk-mount .tk-input__count {
+  font-size: 10.5px;
+  color: var(--ink-3);
+  letter-spacing: .06em;
+  background: transparent;
+}
+
+/* 按钮 */
+.tk-mount .tk-button {
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-3);
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  letter-spacing: .16em;
+  text-indent: .16em;
+  padding: 8px 20px;
+  height: auto;
+  transition: color .2s ease, border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.tk-mount .tk-button:hover {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+}
+.tk-mount .tk-button--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.tk-mount .tk-button--primary:hover {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.tk-mount .tk-button--primary.is-disabled,
+.tk-mount .tk-button--primary.is-disabled:hover {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  border-color: transparent;
+  color: var(--ink-3);
+  box-shadow: none;
+  transform: none;
+  opacity: .7;
+}
+
+/* 隐藏访客的系统/浏览器信息行，保持界面干净 */
+.tk-mount .tk-extras { display: none !important; }
+
+/* 图标统一成墨色，hover 转主题色（Twikoo 默认是蓝/灰混杂） */
+.tk-mount .tk-icon,
+.tk-mount .tk-submit-action-icon,
+.tk-mount .tk-comments-actions,
+.tk-mount .tk-comment-actions {
+  color: var(--ink-3) !important;
+  fill: currentColor !important;
+}
+.tk-mount .tk-icon:hover,
+.tk-mount .tk-submit-action-icon:hover {
+  color: var(--accent) !important;
+}
+.tk-mount .tk-submit-action-icon { font-size: 15px !important; }
+.tk-mount .tk-submit-action-icon svg { fill: currentColor !important; }
+
+/* 编辑/删除等次要操作，弱化处理 */
+.tk-mount .tk-admin,
+.tk-mount .tk-actions button,
+.tk-mount .tk-actions a {
+  color: var(--ink-3) !important;
+  opacity: .8;
+}
+.tk-mount .tk-actions button:hover,
+.tk-mount .tk-actions a:hover { color: var(--accent) !important; opacity: 1; }
+
+/* 发送按钮：Twikoo 自带规则优先级较高，这里做一次强制覆盖 */
+.tk-mount .tk-button,
+.tk-mount button.tk-button {
+  border-radius: 999px !important;
+  font-family: var(--font-sans) !important;
+  letter-spacing: .08em !important;
+}
+.tk-mount .tk-button--primary,
+.tk-mount button.tk-button--primary,
+.tk-mount .tk-send {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 22%, transparent) !important;
+}
+.tk-mount .tk-button--primary:hover,
+.tk-mount .tk-send:hover {
+  background: var(--accent-deep) !important;
+  border-color: var(--accent-deep) !important;
+}
+.tk-mount .tk-button--primary.is-disabled,
+.tk-mount .tk-button--primary.is-disabled:hover,
+.tk-mount .tk-send.is-disabled,
+.tk-mount .tk-send.is-disabled:hover {
+  background: color-mix(in srgb, var(--ink) 14%, transparent) !important;
+  border-color: transparent !important;
+  color: var(--ink-3) !important;
+  box-shadow: none !important;
+  opacity: .75 !important;
+}
+
+/* 头像统一成暖色调，避免默认的浓烈红蓝 */
+.tk-mount .tk-avatar {
+  background: color-mix(in srgb, var(--accent) 82%, var(--ink)) !important;
+  color: #fff !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+.tk-mount .tk-avatar *,
+.tk-mount .tk-avatar .tk-avatar-img {
+  background: transparent !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-radius: 50% !important;
+  font-family: var(--font-serif) !important;
+  font-size: 15px !important;
+  letter-spacing: 0 !important;
+}
+/* Twikoo 的头像字母是生成图片，只能靠滤镜统一成暖调 */
+.tk-mount img.tk-avatar-img {
+  border-radius: 50% !important;
+  filter: grayscale(1) sepia(.55) saturate(1.25) hue-rotate(-6deg) brightness(1.06) contrast(1.04) !important;
+}
+
+/* 标题行 */
+.tk-mount .tk-comments-title {
+  border-bottom: 1px solid var(--line-soft);
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+.tk-mount .tk-comments-title span {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: .14em;
+  color: var(--ink-2);
+}
+
+/* 单条留言 */
+.tk-mount .tk-comment {
+  border-radius: var(--radius);
+  border: 1px solid var(--line-soft);
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  padding: 15px 17px;
+  margin-bottom: 11px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.tk-mount .tk-comment:hover {
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--line-soft));
+  box-shadow: var(--shadow-sm);
+}
+.tk-mount .tk-nick {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  letter-spacing: .06em;
+  color: var(--ink);
+}
+.tk-mount .tk-nick-link { color: var(--ink); }
+.tk-mount .tk-time,
+.tk-mount .tk-replies-count,
+.tk-mount .tk-comments-count {
+  font-size: 10.5px !important;
+  letter-spacing: .1em;
+  color: var(--ink-3) !important;
+}
+.tk-mount .tk-content {
+  font-size: 13.5px !important;
+  line-height: 2 !important;
+  letter-spacing: .04em;
+  color: var(--ink-2) !important;
+  margin-top: 5px !important;
+  word-break: break-word;
+}
+.tk-mount .tk-content p { margin: 0 0 .55em; }
+.tk-mount .tk-content p:last-child { margin-bottom: 0; }
+.tk-mount .tk-content a {
+  color: var(--accent-deep) !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.tk-mount .tk-content code {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-size: 12px;
+}
+.tk-mount .tk-content blockquote {
+  border-left: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  margin: .55em 0;
+  padding-left: 12px;
+  color: var(--ink-3);
+}
+.tk-mount .tk-content img { border-radius: 8px; }
+
+.tk-mount .tk-avatar,
+.tk-mount .tk-avatar .tk-avatar-img {
+  border-radius: 50%;
+  overflow: hidden;
+}
+.tk-mount .tk-avatar-img { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+
+/* 互动按钮 */
+.tk-mount .tk-action-icon,
+.tk-mount .tk-action-count {
+  font-size: 11px !important;
+  color: var(--ink-3) !important;
+  letter-spacing: .05em;
+  transition: color .2s ease;
+}
+.tk-mount .tk-action-icon:hover,
+.tk-mount .tk-action-icon:hover .tk-action-count { color: var(--accent-deep) !important; }
+.tk-mount .tk-action-icon svg { width: 13px; height: 13px; }
+
+.tk-mount .tk-submit-action-icon { color: var(--ink-3); transition: color .2s ease; }
+.tk-mount .tk-submit-action-icon:hover { color: var(--accent-deep); }
+.tk-mount .tk-submit-action-icon svg { width: 17px; height: 17px; }
+
+/* 空状态 / 页脚 / 加载 */
+.tk-mount .tk-comments-no,
+.tk-mount .tk-comments-nothing {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  letter-spacing: .12em;
+  color: var(--ink-3);
+  text-align: center;
+  padding: 26px 0 16px;
+}
+.tk-mount .tk-footer {
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  color: var(--ink-3);
+  opacity: .65;
+  text-align: right;
+  margin-top: 14px;
+}
+.tk-mount .tk-footer a { color: var(--ink-3); }
+.tk-mount .tk-loading-mask {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  border-radius: var(--radius);
+}
+.tk-mount .tk-loading-spinner { color: var(--accent); }
+.tk-mount .tk-error { color: #b4544f !important; font-size: 12.5px; letter-spacing: .04em; }
+.tk-mount .tk-admin,
+.tk-mount .tk-admin-close { color: var(--ink-3); }
+.tk-mount .tk-login-title {
+  font-family: var(--font-serif);
+  letter-spacing: .1em;
+  color: var(--ink-2);
+}
+
+/* 表情面板 */
+.tk-mount .OwO .OwO-body {
+  border-radius: 12px;
+  border: 1px solid var(--line-soft);
+  background: var(--card);
+  box-shadow: var(--shadow-md, 0 12px 32px rgba(0,0,0,.10));
+}
+.tk-mount .OwO .OwO-items .OwO-item { border-radius: 8px; }
+
+/* 深色模式微调 */
+[data-theme="dark"] .tk-mount .tk-input__inner {
+  background: color-mix(in srgb, var(--card) 86%, #ffffff 5%);
+  border-color: color-mix(in srgb, var(--line-soft) 140%, transparent);
+}
+[data-theme="dark"] .tk-mount .tk-comment {
+  background: color-mix(in srgb, var(--card) 84%, transparent);
+}
+[data-theme="dark"] .tk-mount .tk-button--primary { color: #fff !important; }
+[data-theme="dark"] .tk-mount .tk-button--primary:hover { color: #fff !important; }
+[data-theme="dark"] .tk-mount .tk-button--primary.is-disabled,
+[data-theme="dark"] .tk-mount .tk-button--primary.is-disabled:hover { color: var(--ink-3) !important; }
+/* 次要按钮（预览等）不能留浅色底 */
+[data-theme="dark"] .tk-mount .tk-button:not(.tk-button--primary) {
+  background: color-mix(in srgb, var(--card) 70%, #ffffff 6%) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink-2) !important;
+}
+[data-theme="dark"] .tk-mount .tk-button:not(.tk-button--primary):hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line)) !important;
+  color: var(--ink) !important;
+}
+[data-theme="dark"] .tk-mount input,
+[data-theme="dark"] .tk-mount textarea,
+[data-theme="dark"] .tk-mount .tk-input,
+[data-theme="dark"] .tk-mount .tk-input__inner,
+[data-theme="dark"] .tk-mount .tk-input-group {
+  background: color-mix(in srgb, var(--card) 86%, #ffffff 4%) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+[data-theme="dark"] .tk-mount input::placeholder,
+[data-theme="dark"] .tk-mount textarea::placeholder { color: var(--ink-3) !important; }
+/* 深色下头像压暗，别在暗背景上发白 */
+[data-theme="dark"] img.tk-avatar-img {
+  filter: grayscale(1) sepia(.42) saturate(1.05) hue-rotate(-6deg) brightness(.7) !important;
+}
+[data-theme="dark"] .tk-mount .tk-avatar {
+  background: color-mix(in srgb, var(--accent) 55%, #1b1a20) !important;
+}
+
 
 .gb-hint {
   margin: 14px 0 0;

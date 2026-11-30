@@ -30,17 +30,19 @@ qiniu:
   zone: z0            # z0 华东 / z1 华北 / z2 华南 / na0 北美 / as0 东南亚
   prefix: 'chuyu/'    # 上传文件所在目录前缀
 
-# 留言板：基于 GitHub Discussions（giscus）
-giscus:
+# 留言板：Twikoo（匿名留言，无需注册登录）
+twikoo:
   enable: true
-  repo: zichu-vale/zichu-vale.github.io
-  repoId: R_kgDOWAZHOg
-  category: General
-  categoryId: DIC_kwDOWAZHOs4DMSmp
-  mapping: pathname
-  inputPosition: top
-  lang: zh-CN
-  reactionsEnabled: '1'
+  # 后端地址（私有部署的 tkserver）
+  envId: 'https://chuyu-guestbook.app.workbuddy.host/?sharecode=6SU7ZLPMRY'
+  version: '2.0.18'
+  lang: 'zh-CN'
+  # 每个访客都能直接留言，匿名为默认昵称
+  anonymous: true
+  # 单条留言字数上限
+  limitLength: 500
+  # 管理面板入口（在页面底部显示）
+  adminHint: true
 
 # 页脚
 footer:
