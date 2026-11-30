@@ -1,0 +1,25 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <span class="site-footer__mark"><%= (config.title || '初').charAt(0) %></span>
+      <div>
+        <strong><%= config.title %></strong>
+        <p><%= theme.subtitle %></p>
+      </div>
+    </div>
+
+    <nav class="site-footer__links" aria-label="页脚导航">
+      <a href="<%- url_for('/mood/') %>">心情空间</a>
+      <a href="<%- url_for('/gallery/') %>">相册</a>
+      <a href="<%- url_for('/music/') %>">音乐</a>
+      <a href="<%- url_for('/guestbook/') %>">留言板</a>
+      <a href="<%- url_for('/archives/') %>">归档</a>
+      <a href="<%- url_for('/studio/') %>">工作室</a>
+    </nav>
+  </div>
+
+  <div class="site-footer__bottom">
+    <span>© <%= (theme.footer && theme.footer.since) || '2026' %> <%= config.author %> · 在这里，慢慢生活</span>
+    <span class="site-footer__powered">Powered by Hexo</span>
+  </div>
+</footer>

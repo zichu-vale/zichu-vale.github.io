@@ -1,0 +1,16 @@
+{
+  "tracks": [
+    {
+      "title": "示例曲目 · 一",
+      "artist": "SoundHelix",
+      "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+      "example": true
+    },
+    {
+      "title": "示例曲目 · 二",
+      "artist": "SoundHelix",
+      "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3",
+      "example": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <%- partial('_partial/head') %>
+</head>
+<body class="layout-<%= page.layout || 'index' %>">
+  <div class="page-grain" aria-hidden="true"></div>
+  <%- partial('_partial/nav') %>
+  <main id="main">
+    <%- body %>
+  </main>
+  <%- partial('_partial/footer') %>
+  <%- partial('_partial/scripts') %>
+</body>
+</html>

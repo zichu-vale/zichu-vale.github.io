@@ -1,0 +1,66 @@
+<%
+  var photos = ((site.data.gallery || {}).photos || []).slice().sort(function (a, b) {
+    return (b.date || '') > (a.date || '') ? 1 : -1;
+  });
+  var tags = [];
+  photos.forEach(function (p) { if (p.tag && tags.indexOf(p.tag) < 0) tags.push(p.tag); });
+%>
+
+<section class="page-hero">
+  <div class="page-hero__kicker">Album</div>
+  <h1>相册</h1>
+  <p>照片都存在七牛云上，这里只是把它们排好。点开可以放大看，慢慢翻。</p>
+</section>
+
+<section class="section section--tight">
+  <% if (tags.length) { %>
+    <div class="gallery-filters reveal">
+      <button class="chip is-active" type="button" data-tag="all">全部</button>
+      <% tags.forEach(function (t) { %>
+        <button class="chip" type="button" data-tag="<%= t %>"><%= t %></button>
+      <% }); %>
+    </div>
+  <% } %>
+
+  <div class="masonry" id="galleryGrid">
+    <% photos.forEach(function (p, i) { %>
+      <% if (p.quote) { %>
+        <figure class="g-quote reveal" data-tag="<%= p.tag || '' %>">
+          <p><%= p.quote %></p>
+          <em><%= p.quoteBy || '— 张子初' %></em>
+        </figure>
+      <% } else { %>
+        <figure class="g-item reveal" data-tag="<%= p.tag || '' %>" data-index="<%= i %>">
+          <img src="<%- /^https?:/.test(p.src) ? p.src : url_for(p.src) %>" alt="<%= p.title || '照片' %>" loading="lazy">
+          <% if (p.local) { %><span class="g-item__badge">本机</span><% } %>
+          <figcaption class="g-item__cap">
+            <div class="g-item__title"><%= p.title || '无题' %></div>
+            <div class="g-item__date"><%= p.date || '' %><%= p.place ? ' · ' + p.place : '' %></div>
+          </figcaption>
+        </figure>
+      <% } %>
+    <% }); %>
+  </div>
+
+  <% if (!photos.length) { %>
+    <div class="empty-state">
+      <strong>相册还是空的</strong>
+      去「工作室」页面上传第一张照片吧 —— 文件会直接传进你的七牛云空间
+    </div>
+  <% } %>
+
+  <div style="text-align:center;margin-top:42px" class="reveal">
+    <a class="btn" href="<%- url_for('/studio/') %>">
+      <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      上传照片到七牛云
+    </a>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片预览">
+  <button class="lightbox__close" type="button" aria-label="关闭">×</button>
+  <button class="lightbox__btn lightbox__btn--prev" type="button" aria-label="上一张">‹</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox__cap" id="lightboxCap"></div>
+  <button class="lightbox__btn lightbox__btn--next" type="button" aria-label="下一张">›</button>
+</div>

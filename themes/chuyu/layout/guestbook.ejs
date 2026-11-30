@@ -1,0 +1,51 @@
+<%
+  var g = theme.giscus || {};
+%>
+
+<section class="page-hero">
+  <div class="page-hero__kicker">Guestbook</div>
+  <h1>留言板</h1>
+  <p>岛上的留言墙。不需要注册账号密码，用 GitHub 账号登录就能写字 —— 每一条都会变成一条记录，被好好收着。</p>
+</section>
+
+<section class="section section--tight">
+  <div class="guestbook-shell">
+    <div class="gb-note">
+      <div>
+        <strong>怎么留言</strong><br>
+        点击下方输入框 → 用 GitHub 账号授权登录 → 写下想说的话。留言会同步保存到
+        <a href="https://github.com/zichu-vale/zichu-vale.github.io/discussions" target="_blank" rel="noopener">仓库的 Discussions</a> 里，不会丢。
+      </div>
+    </div>
+
+    <% if (g.enable) { %>
+      <div class="giscus-wrap" id="giscusWrap">
+        <div id="giscusMount"></div>
+      </div>
+      <p class="gb-hint">
+        第一次打开如果显示「giscus is not installed」，
+        <a href="https://github.com/apps/giscus/installations/new" target="_blank" rel="noopener">点这里安装 giscus 应用</a>
+        —— 只需一次，只勾选这一个仓库，装完刷新即可。
+      </p>
+      <script>
+        window.GISCUS_CONFIG = <%- JSON.stringify(g) %>;
+      </script>
+    <% } else { %>
+      <div class="empty-state">
+        <strong>留言板还没开启</strong>
+        在主题配置 themes/chuyu/_config.yml 里把 giscus.enable 打开
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<div class="cta-band" style="margin-bottom:60px">
+  <div class="cta-band__inner reveal">
+    <h2>懒得登录？</h2>
+    <p>也可以直接去 GitHub 开一个 Discussion，或者在相册、心情下面找到我。</p>
+    <a class="btn" href="https://github.com/zichu-vale/zichu-vale.github.io/discussions/new" target="_blank" rel="noopener">
+      在 GitHub 上留言
+      <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</div>

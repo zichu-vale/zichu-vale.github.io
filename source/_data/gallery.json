@@ -1,0 +1,42 @@
+{
+  "photos": [
+    {
+      "src": "/images/gallery/rainy-window.jpg",
+      "title": "下雨的窗，和一杯凉掉的茶",
+      "date": "2026-11-12",
+      "tag": "日常",
+      "place": "杭州"
+    },
+    {
+      "src": "/images/gallery/night-city.jpg",
+      "title": "雨后的街道会发光",
+      "date": "2026-11-08",
+      "tag": "夜里",
+      "place": "杭州"
+    },
+    {
+      "src": "/images/gallery/desk-notes.jpg",
+      "title": "下午四点的桌面",
+      "date": "2026-10-21",
+      "tag": "日常",
+      "place": "杭州"
+    },
+    {
+      "src": "/images/gallery/sea-dusk.jpg",
+      "title": "傍晚的海，风很轻",
+      "date": "2026-10-03",
+      "tag": "旅行",
+      "place": "舟山"
+    },
+    {
+      "quote": "有些照片拍的时候没觉得特别，后来才发现那天的光很好。",
+      "quoteBy": "— 写在相册边上",
+      "tag": "随笔"
+    },
+    {
+      "quote": "把日子过成照片，是为了以后能认得出自己。",
+      "quoteBy": "— 张子初",
+      "tag": "随笔"
+    }
+  ]
+}

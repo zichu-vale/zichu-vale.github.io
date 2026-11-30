@@ -1,0 +1,38 @@
+<%
+  var curPath = '/' + (page.path || '');
+  curPath = curPath.replace(/index\.html$/, '');
+  var menu = theme.menu || {};
+  var menuKeys = Object.keys(menu);
+  var isHome = curPath === '/';
+%>
+<header class="site-nav<%= isHome ? ' site-nav--home' : '' %>" id="siteNav">
+  <div class="site-nav__inner">
+    <a class="brand" href="<%- url_for('/') %>" aria-label="<%= config.title %> 首页">
+      <span class="brand__mark"><%= (config.title || '初').charAt(0) %></span>
+      <span class="brand__text">
+        <strong><%= config.title %></strong>
+        <em><%= theme.subtitle %></em>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <% menuKeys.forEach(function (key) { %>
+        <%
+          var path = menu[key];
+          var active = (path === '/') ? isHome : (curPath === path || curPath.indexOf(path) === 0);
+        %>
+        <a class="nav-links__item<%= active ? ' is-active' : '' %>" href="<%- url_for(path) %>"><%= key %></a>
+      <% }); %>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换明暗主题" title="切换明暗">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4z"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="展开菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>

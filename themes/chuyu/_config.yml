@@ -1,0 +1,48 @@
+# 初屿 · 主题配置
+
+# 顶部导航
+menu:
+  首页: /
+  心情: /mood/
+  相册: /gallery/
+  音乐: /music/
+  留言: /guestbook/
+  关于: /about/
+
+author: 张子初
+subtitle: 把心情放养在一座小岛上
+avatar: ''          # 头像地址，留空则显示首字印章
+
+# 首页引言，每次刷新随机一条
+quotes:
+  - 有些心情，适合存放在无人经过的地方。
+  - 岛屿不必很大，够放下一个夜晚就好。
+  - 潮起潮落，都是自己的节奏。
+  - 写下来的时候，就已经轻了一半。
+
+# 七牛云对象存储
+# 这些值只是默认值；真实密钥建议在 /studio/ 页面填写，只保存在你自己的浏览器里
+qiniu:
+  accessKey: ''
+  secretKey: ''
+  bucket: ''
+  domain: ''          # 例如 https://cdn.example.com（绑定域名）或空间测试域名
+  zone: z0            # z0 华东 / z1 华北 / z2 华南 / na0 北美 / as0 东南亚
+  prefix: 'chuyu/'    # 上传文件所在目录前缀
+
+# 留言板：基于 GitHub Discussions（giscus）
+giscus:
+  enable: true
+  repo: zichu-vale/zichu-vale.github.io
+  repoId: R_kgDOWAZHOg
+  category: General
+  categoryId: DIC_kwDOWAZHOs4DMSmp
+  mapping: pathname
+  inputPosition: top
+  lang: zh-CN
+  reactionsEnabled: '1'
+
+# 页脚
+footer:
+  since: 2026
+  icp: ''

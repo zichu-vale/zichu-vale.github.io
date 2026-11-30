@@ -1,0 +1,114 @@
+<%
+  var moments = (site.data.moments || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  var recentMoments = moments.slice(0, 3);
+  var photos = ((site.data.gallery || {}).photos || []);
+  var stripPhotos = photos.filter(function (p) { return p.src; }).slice(0, 4);
+  var posts = page.posts ? page.posts.toArray() : [];
+  var quotes = theme.quotes || [];
+  function mdate(d) { return d ? d.slice(5).replace('-', '.') : ''; }
+%>
+
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <div class="hero__kicker">Zhang Zichu · Since <%= (theme.footer && theme.footer.since) || '2026' %></div>
+    <h1 class="hero__title">初<span>屿</span></h1>
+    <div class="hero__en">A quiet island for moods</div>
+    <p class="hero__quote" id="heroQuote" data-quotes="<%= JSON.stringify(quotes) %>"><%= quotes[0] || theme.subtitle %></p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="<%- url_for('/mood/') %>">
+        走进心情空间
+        <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn" href="<%- url_for('/gallery/') %>">看看相册</a>
+    </div>
+    <div class="hero__meta">
+      <span>心情</span><i></i><span>照片</span><i></i><span>音乐</span><i></i><span>留言</span>
+    </div>
+  </div>
+  <div class="hero__scroll" aria-hidden="true"><span></span>SCROLL</div>
+</section>
+
+<section class="section" id="moments">
+  <div class="section__head reveal">
+    <div>
+      <span class="section__kicker">Mood</span>
+      <h2 class="section__title">此刻的心情<small>那些没有说出口的，都放在这里</small></h2>
+    </div>
+    <a class="section__link" href="<%- url_for('/mood/') %>">全部心情 <span>→</span></a>
+  </div>
+
+  <% if (recentMoments.length) { %>
+    <div class="moments">
+      <% recentMoments.forEach(function (m) { %>
+        <article class="moment reveal">
+          <div class="moment__head">
+            <span class="moment__emoji"><%= m.emoji || '🌙' %></span>
+            <span class="moment__date"><%= mdate(m.date) %><em><%= m.time || '' %></em></span>
+            <span class="moment__mood"><%= m.mood || '平静' %></span>
+          </div>
+          <p class="moment__text"><%= m.text %></p>
+          <div class="moment__foot">
+            <span><%= m.weather || '晴' %></span>
+            <span><%= m.place || '在岛上' %></span>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="empty-state"><strong>还没有心情记录</strong>在 source/_data/moments.json 里写下第一条吧</div>
+  <% } %>
+</section>
+
+<section class="section" id="posts">
+  <div class="section__head reveal">
+    <div>
+      <span class="section__kicker">Writing</span>
+      <h2 class="section__title">最近写的<small>一些慢慢写下来的字</small></h2>
+    </div>
+    <a class="section__link" href="<%- url_for('/archives/') %>">全部文章 <span>→</span></a>
+  </div>
+
+  <div class="post-list">
+    <% posts.slice(0, 5).forEach(function (post) { %>
+      <a class="post-item reveal" href="<%- url_for(post.path) %>">
+        <span class="post-item__date"><%= date(post.date, 'YYYY.MM.DD') %></span>
+        <span>
+          <span class="post-item__title"><%= post.title %></span>
+          <span class="post-item__excerpt"><%= strip_html(post.excerpt || post.content).slice(0, 62) %></span>
+        </span>
+        <span class="post-item__arrow">→</span>
+      </a>
+    <% }); %>
+  </div>
+</section>
+
+<% if (stripPhotos.length) { %>
+<section class="section section--tight" id="photos">
+  <div class="section__head reveal">
+    <div>
+      <span class="section__kicker">Album</span>
+      <h2 class="section__title">相册里<small>光落在哪里，哪里就成了照片</small></h2>
+    </div>
+    <a class="section__link" href="<%- url_for('/gallery/') %>">全部照片 <span>→</span></a>
+  </div>
+  <div class="strip reveal">
+    <% stripPhotos.forEach(function (p) { %>
+      <a href="<%- url_for('/gallery/') %>" title="<%= p.title || '' %>">
+        <img src="<%- /^https?:/.test(p.src) ? p.src : url_for(p.src) %>" alt="<%= p.title || '照片' %>" loading="lazy">
+      </a>
+    <% }); %>
+  </div>
+</section>
+<% } %>
+
+<div class="cta-band">
+  <div class="cta-band__inner reveal">
+    <h2>来坐坐，说句话</h2>
+    <p>这里是岛上的留言墙。你可以留下一句话、一个愿望，或者只是路过时的一声招呼 —— 它们会被好好收着。</p>
+    <a class="btn btn--primary" href="<%- url_for('/guestbook/') %>">
+      去留言板
+      <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</div>

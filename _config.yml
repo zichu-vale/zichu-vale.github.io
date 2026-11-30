@@ -1,0 +1,113 @@
+# Hexo Configuration
+## Docs: https://hexo.io/docs/configuration.html
+
+# Site
+title: 初屿
+subtitle: '把心情放养在一座小岛上'
+description: '张子初的个人空间 —— 心情、照片、音乐，和一些没说完的话。'
+keywords: 心情,随笔,相册,音乐,张子初
+author: 张子初
+language: zh-CN
+timezone: 'Asia/Shanghai'
+
+# URL
+url: https://zichu-vale.github.io
+root: /
+permalink: :year/:month/:title/
+permalink_defaults:
+pretty_urls:
+  trailing_index: false
+  trailing_html: false
+
+# Directory
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+  - 'README.md'
+
+# Writing
+new_post_name: :year-:month-:day-:title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: ''
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+syntax_highlighter: highlight.js
+highlight:
+  line_number: false
+  auto_detect: false
+  tab_replace: '  '
+  wrap: true
+  hljs: false
+prismjs:
+  preprocess: true
+  line_number: false
+  tab_replace: ''
+
+# Home page setting
+index_generator:
+  path: ''
+  per_page: 6
+  order_by: -date
+
+# Category & Tag
+default_category: 随笔
+category_map:
+tag_map:
+
+# Metadata elements
+meta_generator: true
+
+# Date / Time format
+date_format: YYYY-MM-DD
+time_format: HH:mm
+updated_option: 'mtime'
+
+# Pagination
+per_page: 8
+pagination_dir: page
+
+# Archive：一页展示全部，配合年份分组
+archive_generator:
+  enabled: true
+  per_page: 0
+  yearly: false
+  monthly: false
+  daily: false
+
+# Feed
+feed:
+  type: atom
+  path: atom.xml
+  limit: 20
+
+# Sitemap
+sitemap:
+  path: sitemap.xml
+
+# Include / Exclude file(s)
+include:
+exclude:
+ignore:
+
+# Extensions
+theme: chuyu
+
+# Deployment
+## 部署时的令牌请通过环境变量注入，不要写进本文件
+deploy:
+  type: git
+  repo: https://github.com/zichu-vale/zichu-vale.github.io.git
+  branch: main
+  message: 'site: rebuild'

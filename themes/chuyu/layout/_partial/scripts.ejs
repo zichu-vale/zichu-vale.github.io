@@ -1,0 +1,12 @@
+<script>
+  window.CHUYU = {
+    root: '<%- url_for("/") %>',
+    page: '<%= page.layout || "index" %>',
+    qiniu: <%- JSON.stringify(theme.qiniu || {}) %>
+  };
+</script>
+<script src="<%- url_for('/js/app.js') %>" defer></script>
+<% if (page.layout === 'gallery') { %><script src="<%- url_for('/js/gallery.js') %>" defer></script><% } %>
+<% if (page.layout === 'music') { %><script src="<%- url_for('/js/music.js') %>" defer></script><% } %>
+<% if (page.layout === 'guestbook') { %><script src="<%- url_for('/js/guestbook.js') %>" defer></script><% } %>
+<% if (page.layout === 'studio') { %><script src="<%- url_for('/js/studio.js') %>" defer></script><% } %>

@@ -1,0 +1,78 @@
+<%
+  var moments = (site.data.moments || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  var moods = [];
+  moments.forEach(function (m) { if (m.mood && moods.indexOf(m.mood) < 0) moods.push(m.mood); });
+  function mdate(d) { return d ? d.slice(5).replace('-', '.') : ''; }
+  var currentMonth = '';
+%>
+
+<section class="page-hero">
+  <div class="page-hero__kicker">Mood Space</div>
+  <h1>心情空间</h1>
+  <p>雨天的低气压、忽然开心的一瞬、路过的一只猫 —— 都值得被记下来。这里按时间存放，从最近开始。</p>
+</section>
+
+<section class="section section--tight">
+  <div class="gallery-filters reveal">
+    <button class="chip is-active" type="button" data-mood="all">全部</button>
+    <% moods.forEach(function (m) { %>
+      <button class="chip" type="button" data-mood="<%= m %>"><%= m %></button>
+    <% }); %>
+  </div>
+
+  <div class="timeline" id="moodTimeline">
+    <% moments.forEach(function (m) { %>
+      <%
+        var monthKey = m.date ? m.date.slice(0, 7) : '';
+        var showMonth = monthKey !== currentMonth;
+        currentMonth = monthKey;
+      %>
+      <% if (showMonth) { %>
+        <div class="timeline__month"><%= monthKey.replace('-', ' 年 ') %> 月</div>
+      <% } %>
+      <article class="timeline__item reveal" data-mood="<%= m.mood || '' %>">
+        <div class="timeline__card">
+          <div class="moment__head">
+            <span class="moment__emoji"><%= m.emoji || '🌙' %></span>
+            <span class="moment__date"><%= mdate(m.date) %><em><%= m.time || '' %></em></span>
+            <span class="moment__mood"><%= m.mood || '平静' %></span>
+          </div>
+          <div class="timeline__text"><%= m.text %></div>
+          <% if (m.image) { %>
+            <div class="timeline__img"><img src="<%- m.image %>" alt="" loading="lazy"></div>
+          <% } %>
+          <div class="moment__foot">
+            <span><%= m.weather || '晴' %></span>
+            <span><%= m.place || '在岛上' %></span>
+          </div>
+        </div>
+      </article>
+    <% }); %>
+  </div>
+
+  <% if (!moments.length) { %>
+    <div class="empty-state"><strong>这里还很安静</strong>在 source/_data/moments.json 里写下第一条心情</div>
+  <% } %>
+</section>
+
+<script>
+(function () {
+  var chips = document.querySelectorAll('.gallery-filters .chip');
+  var items = document.querySelectorAll('#moodTimeline .timeline__item');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      var val = chip.getAttribute('data-mood');
+      items.forEach(function (item) {
+        var show = val === 'all' || item.getAttribute('data-mood') === val;
+        item.style.display = show ? '' : 'none';
+      });
+      document.querySelectorAll('#moodTimeline .timeline__month').forEach(function (m) { m.style.display = 'none'; });
+      if (val === 'all') {
+        document.querySelectorAll('#moodTimeline .timeline__month').forEach(function (m) { m.style.display = ''; });
+      }
+    });
+  });
+})();
+</script>

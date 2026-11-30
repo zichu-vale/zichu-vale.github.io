@@ -1,0 +1,31 @@
+<%
+  var posts = site.posts.sort('-date').toArray();
+  var years = [];
+  var groups = {};
+  posts.forEach(function (p) {
+    var y = date(p.date, 'YYYY');
+    if (!groups[y]) { groups[y] = []; years.push(y); }
+    groups[y].push(p);
+  });
+%>
+
+<section class="page-hero">
+  <div class="page-hero__kicker">Archive</div>
+  <h1>归档</h1>
+  <p>一共 <%= posts.length %> 篇。按时间排好，像把抽屉里的信一封封摊开。</p>
+</section>
+
+<section class="section section--tight">
+  <% years.forEach(function (y) { %>
+    <div class="timeline" style="margin-bottom:20px">
+      <div class="timeline__month" style="margin-top:20px"><%= y %></div>
+      <% groups[y].forEach(function (p) { %>
+        <a class="post-item" href="<%- url_for(p.path) %>" style="border-top:none">
+          <span class="post-item__date"><%= date(p.date, 'MM 月 DD 日') %></span>
+          <span><span class="post-item__title"><%= p.title %></span></span>
+          <span class="post-item__arrow">→</span>
+        </a>
+      <% }); %>
+    </div>
+  <% }); %>
+</section>

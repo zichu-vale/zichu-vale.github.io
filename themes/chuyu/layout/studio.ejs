@@ -1,0 +1,140 @@
+<section class="page-hero">
+  <div class="page-hero__kicker">Studio</div>
+  <h1>工作室</h1>
+  <p>配置七牛云、上传照片与音乐。文件从你的浏览器直接进入七牛云空间，不经过任何中转服务器。</p>
+</section>
+
+<section class="section section--tight">
+  <div class="studio">
+
+    <div class="gb-note">
+      <div>
+        <strong>先说清楚一件事</strong><br>
+        AccessKey / SecretKey 只保存在当前浏览器（localStorage）里，页面上没有任何后端接收它们。
+        但毕竟这是台公网上的静态页面，<b>请不要在公共电脑上填写</b>；令牌建议使用只有本空间权限的子账号密钥。
+      </div>
+    </div>
+
+    <!-- 1. 七牛云配置 -->
+    <div class="panel reveal">
+      <div class="panel__head"><span class="panel__num">1</span><h2>七牛云配置</h2></div>
+      <p class="panel__desc">
+        在 <a href="https://portal.qiniu.com/user/key" target="_blank" rel="noopener">七牛云密钥管理</a> 拿到 AK/SK，
+        再填上对象存储的空间名和访问域名（例如 <code>https://cdn.yourdomain.com</code> 或空间自带的测试域名）。
+      </p>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field__label" for="qk_ak">AccessKey</label>
+          <input class="field__input" id="qk_ak" type="text" autocomplete="off" placeholder="从七牛云复制">
+        </div>
+        <div class="field">
+          <label class="field__label" for="qk_sk">SecretKey</label>
+          <input class="field__input" id="qk_sk" type="password" autocomplete="off" placeholder="只存本地">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field__label" for="qk_bucket">空间名 Bucket</label>
+          <input class="field__input" id="qk_bucket" type="text" autocomplete="off" placeholder="例如 chuyu">
+        </div>
+        <div class="field">
+          <label class="field__label" for="qk_domain">访问域名</label>
+          <input class="field__input" id="qk_domain" type="text" autocomplete="off" placeholder="https://cdn.example.com">
+          <div class="field__hint">必须是已绑定到该空间的域名，否则上传成功但链接打不开。</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field__label" for="qk_zone">存储区域</label>
+          <select id="qk_zone">
+            <option value="z0">z0 · 华东</option>
+            <option value="z1">z1 · 华北</option>
+            <option value="z2">z2 · 华南</option>
+            <option value="na0">na0 · 北美</option>
+            <option value="as0">as0 · 东南亚</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="qk_prefix">上传目录前缀</label>
+          <input class="field__input" id="qk_prefix" type="text" autocomplete="off" placeholder="chuyu/">
+          <div class="field__hint">照片会存到 前缀 + 年/月/ 下面，方便整理。</div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn--primary btn--sm" id="saveCfg" type="button">保存配置</button>
+        <button class="btn btn--sm" id="testCfg" type="button">测试连接</button>
+        <button class="btn btn--sm" id="clearCfg" type="button">清空</button>
+      </div>
+      <div class="status-line" id="cfgStatus"><span class="dot"></span><span>尚未配置</span></div>
+    </div>
+
+    <!-- 2. 上传照片 -->
+    <div class="panel reveal">
+      <div class="panel__head"><span class="panel__num">2</span><h2>上传照片</h2></div>
+      <p class="panel__desc">支持多选和拖拽。上传完成后会自动写入相册清单，刷新「相册」页即可看到。</p>
+      <label class="dropzone" id="photoDrop">
+        <input type="file" id="photoInput" accept="image/*" multiple>
+        <strong>点这里选择照片，或把照片拖进来</strong>
+        <span>JPG / PNG / WebP / HEIC · 单张建议 10MB 以内</span>
+      </label>
+      <div class="upload-list" id="photoUploads"></div>
+    </div>
+
+    <!-- 3. 上传音乐 -->
+    <div class="panel reveal">
+      <div class="panel__head"><span class="panel__num">3</span><h2>上传音乐</h2></div>
+      <p class="panel__desc">MP3 / M4A / FLAC，上传后自动加入音乐页的播放列表。文件名会作为歌曲名。</p>
+      <label class="dropzone" id="audioDrop">
+        <input type="file" id="audioInput" accept="audio/*" multiple>
+        <strong>点这里选择音频，或把文件拖进来</strong>
+        <span>建议先转成 MP3，体积小、加载快</span>
+      </label>
+      <div class="upload-list" id="audioUploads"></div>
+    </div>
+
+    <!-- 4. 内容清单 -->
+    <div class="panel reveal">
+      <div class="panel__head"><span class="panel__num">4</span><h2>内容清单</h2></div>
+      <p class="panel__desc">
+        本机上传的内容只存在这台浏览器里。想让所有访客都能看到，把它导出成 JSON，
+        粘贴进 <code>source/_data/gallery.json</code>、<code>source/_data/music.json</code>，重新生成即可。<br>
+        七牛的管理接口不允许浏览器跨域，所以「同步」可能读不到列表 —— 那就用下面的「手动添加」贴链接。
+      </p>
+
+      <div class="form-actions" style="margin-bottom:6px">
+        <button class="btn btn--sm" id="syncQiniu" type="button">从七牛云同步已有文件</button>
+        <button class="btn btn--sm" id="exportJson" type="button">导出清单 JSON</button>
+      </div>
+      <div class="status-line" id="syncStatus"><span class="dot"></span><span>等待操作</span></div>
+
+      <h3 style="font-size:13px;letter-spacing:.16em;margin:26px 0 4px;color:var(--ink-3);font-family:var(--font-sans)">本机相册</h3>
+      <div class="asset-grid" id="assetGrid"></div>
+
+      <h3 style="font-size:13px;letter-spacing:.16em;margin:26px 0 4px;color:var(--ink-3);font-family:var(--font-sans)">本机歌单</h3>
+      <div class="track-list" id="localTracks"></div>
+
+      <h3 style="font-size:13px;letter-spacing:.16em;margin:26px 0 4px;color:var(--ink-3);font-family:var(--font-sans)">手动添加</h3>
+      <div class="grid-2">
+        <div class="field">
+          <input class="field__input" id="manualUrl" type="text" placeholder="文件链接 https://cdn.example.com/xxx.jpg">
+        </div>
+        <div class="field">
+          <input class="field__input" id="manualTitle" type="text" placeholder="标题（可留空）">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn--sm" id="manualAdd" type="button">添加为照片</button>
+      </div>
+
+      <textarea class="code-out" id="jsonOut" readonly placeholder="点击「导出清单 JSON」，这里会出现可以粘贴到 _data 目录的内容"></textarea>
+      <div class="form-actions">
+        <button class="btn btn--sm" id="copyJson" type="button">复制 JSON</button>
+      </div>
+    </div>
+
+  </div>
+</section>
